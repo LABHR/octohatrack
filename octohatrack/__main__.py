@@ -3,11 +3,19 @@
 import argparse
 from argparse import SUPPRESS
 import sys
-import pkg_resources
 from octohatrack.code_contrib import *
 from octohatrack.contributors_file import *
 from octohatrack.wiki import *
 from octohatrack.helpers import *
+
+try:
+    import pkg_resources
+
+    version = pkg_resources.require("octohatrack")[0].version
+except ImportError:
+    from importlib import metadata
+
+    version = metadata.version('octohatrack')
 
 
 def main():
@@ -16,8 +24,6 @@ def main():
     if not sys.version_info[0] == 3:
         print("octohatrack requires a Python 3 environment.\n\n")
         sys.exit(1)
-
-    version = pkg_resources.require("octohatrack")[0].version
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
